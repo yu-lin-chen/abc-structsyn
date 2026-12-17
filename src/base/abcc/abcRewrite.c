@@ -34,6 +34,12 @@ ABC_NAMESPACE_IMPL_START
 ///                           DECLARATIONS                           ///
 ////////////////////////////////////////////////////////////////////////
 
+extern int Abc_CommandStructSyn              ( Abc_Frame_t * pAbc, int argc, char ** argv );
+extern int Abc_CommandBestSyn                ( Abc_Frame_t * pAbc, int argc, char ** argv );
+extern int Abc_Commandrandomsyn              ( Abc_Frame_t * pAbc, int argc, char ** argv );
+extern int Abc_CommandCubeSyn                ( Abc_Frame_t * pAbc, int argc, char ** argv );
+extern int Abc_CommandMuxSyn                 ( Abc_Frame_t * pAbc, int argc, char ** argv );
+extern int Abc_CommandMshannon               ( Abc_Frame_t * pAbc, int argc, char ** argv );
 static int Abc_CommandBalance                ( Abc_Frame_t * pAbc, int argc, char ** argv );
 static int Abc_CommandMuxStruct              ( Abc_Frame_t * pAbc, int argc, char ** argv );
 static int Abc_CommandCleanup                ( Abc_Frame_t * pAbc, int argc, char ** argv );
@@ -60,6 +66,7 @@ static int Abc_CommandAbc9Compress3rs        ( Abc_Frame_t * pAbc, int argc, cha
 static int Abc_CommandAbc9Dc2                ( Abc_Frame_t * pAbc, int argc, char ** argv );
 static int Abc_CommandAbc9Dc3                ( Abc_Frame_t * pAbc, int argc, char ** argv );
 static int Abc_CommandAbc9Shrink             ( Abc_Frame_t * pAbc, int argc, char ** argv );
+extern int Abc_CommandAbc9XorWindow ( Abc_Frame_t * pAbc, int argc, char ** argv );
 static int Abc_CommandAbc9Balance            ( Abc_Frame_t * pAbc, int argc, char ** argv );
 static int Abc_CommandAbc9BalanceLut         ( Abc_Frame_t * pAbc, int argc, char ** argv );
 static int Abc_CommandAbc9Reshape            ( Abc_Frame_t * pAbc, int argc, char ** argv );
@@ -103,6 +110,14 @@ void Abc_InitRewrite( Abc_Frame_t * pAbc )
     Cmd_CommandAdd( pAbc, "Synthesis",    "mux_struct",    Abc_CommandMuxStruct,        1 );
     Cmd_CommandAdd( pAbc, "Synthesis",    "cleanup",       Abc_CommandCleanup,          1 );
     Cmd_CommandAdd( pAbc, "Synthesis",    "sweep",         Abc_CommandSweep,            1 );
+    Cmd_CommandAdd( pAbc, "Synthesis",    "structsyn",     Abc_CommandStructSyn,        1 );
+    Cmd_CommandAdd( pAbc, "Synthesis",    "bestsyn",       Abc_CommandBestSyn,          1 );
+    Cmd_CommandAdd( pAbc, "Synthesis",    "randomsyn",     Abc_Commandrandomsyn,        1 );
+    Cmd_CommandAdd( pAbc, "Synthesis",    "cubesyn",       Abc_CommandCubeSyn,          1 );
+    Cmd_CommandAdd( pAbc, "New AIG",      "&cubesyn",      Abc_CommandCubeSyn,          0 );
+    Cmd_CommandAdd( pAbc, "Synthesis",    "muxsyn",        Abc_CommandMuxSyn,           1 );
+    Cmd_CommandAdd( pAbc, "New AIG",      "&muxsyn",       Abc_CommandMuxSyn,           0 );
+    Cmd_CommandAdd( pAbc, "Synthesis",    "mshannon",      Abc_CommandMshannon,         1 );
     Cmd_CommandAdd( pAbc, "Synthesis",    "rewrite",       Abc_CommandRewrite,          1 );
     Cmd_CommandAdd( pAbc, "Synthesis",    "refactor",      Abc_CommandRefactor,         1 );
 //    Cmd_CommandAdd( pAbc, "Synthesis",    "restructure",   Abc_CommandRestructure,      1 );
@@ -125,6 +140,7 @@ void Abc_InitRewrite( Abc_Frame_t * pAbc )
     Cmd_CommandAdd( pAbc, "ABC9",         "&dc2",          Abc_CommandAbc9Dc2,          0 );
     Cmd_CommandAdd( pAbc, "ABC9",         "&dc3",          Abc_CommandAbc9Dc3,          0 );
     Cmd_CommandAdd( pAbc, "ABC9",         "&shrink",       Abc_CommandAbc9Shrink,       0 );
+    Cmd_CommandAdd( pAbc, "ABC9",         "&xorwin",       Abc_CommandAbc9XorWindow,    0 );
     Cmd_CommandAdd( pAbc, "ABC9",         "&b",            Abc_CommandAbc9Balance,      0 );
     Cmd_CommandAdd( pAbc, "ABC9",         "&blut",         Abc_CommandAbc9BalanceLut,   0 );
     Cmd_CommandAdd( pAbc, "ABC9",         "&reshape",      Abc_CommandAbc9Reshape,      0 );

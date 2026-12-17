@@ -3,6 +3,11 @@ SRC += src/base/abcc/abc.c \
     src/base/abcc/abcIo.c \
     src/base/abcc/abcNet.c \
     src/base/abcc/abcLogic.c \
+    src/base/abcc/abcXorWin.c \
+    src/base/abcc/abcStructSyn.c \
+    src/base/abcc/abcBestSyn.c \
+    src/base/abcc/abcRandomSyn.c \
+    src/base/abcc/abcMshannon.c \
     src/base/abcc/abcRewrite.c \
     src/base/abcc/abcResub.c \
     src/base/abcc/abcSweep.c \
