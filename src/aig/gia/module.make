@@ -1,4 +1,10 @@
 SRC +=    src/aig/gia/giaAig.c \
+    src/aig/gia/giaXorWin.c \
+    src/aig/gia/giaXorWinFind.c \
+    src/aig/gia/giaXorWinSparse.cpp \
+    src/aig/gia/giaXorWinSynth.c \
+    src/aig/gia/giaMshannon.c \
+    src/aig/gia/giaMshannonRank.c \
     src/aig/gia/giaAgi.c \
     src/aig/gia/giaAiger.c \
     src/aig/gia/giaAigerExt.c \
@@ -126,6 +132,8 @@ SRC +=    src/aig/gia/giaAig.c \
     src/aig/gia/giaTranStoch2.c \
     src/aig/gia/giaTruth.c \
     src/aig/gia/giaTsim.c \
+    src/aig/gia/giaCubeSyn.cpp \
+    src/aig/gia/giaMuxSyn.cpp \
     src/aig/gia/giaTtopt.cpp \
     src/aig/gia/giaUnate.c \
     src/aig/gia/giaUtil.c \
