@@ -1,3 +1,55 @@
+# ABC 结构感知逻辑综合
+
+基于 [Berkeley ABC 的 bd23a97 版本](https://github.com/berkeley-abc/abc/commit/bd23a971519f70b1a8dbb8d0a2c0574eeb69af69)。本分支针对组合电路，优先减少 AIG 中的 AND 节点数，节点数相同时选择层数较少的结果。上游版权声明见 [copyright.txt](copyright.txt)。
+
+## 编译和运行
+
+在 Ubuntu 或 WSL 的仓库根目录中运行以下命令。
+
+```sh
+sudo apt install build-essential libreadline-dev python3
+make -j6
+./abc -s -c "read_blif test/put_repeated_fanins.blif; structsyn -p"
+```
+
+建议在 `read_blif` 后直接调用 `structsyn`，保留 SOP 中的地址选择信息。将下面的 `input.blif` 换成实际电路路径。第一条命令让结构识别决定后续优化，第二条命令仅对结构优化的获胜结果调用一次随机搜索。
+
+```sh
+./abc -s -c "read_blif input.blif; structsyn -f -T 200 -S 22 -v; print_stats"
+./abc -s -c "read_blif input.blif; structsyn -f -R 0; randomsyn -T 200 -S 22; print_stats"
+```
+
+`-T 200` 表示每次启动 `randomsyn` 时的 200 秒预算。程序在迭代之间检查超时。默认流程可以分别对多个有改善的候选结果启动搜索，因此整条流程可能超过 200 秒。若没有候选结果改善，通常从原 AIG 开始搜索。加 `-l` 可限制 `structsyn` 的获胜结果不超过初始 AIG 的层数。
+
+## 命令与源码
+
+| 命令 | 用途 |
+| --- | --- |
+| [structsyn](src/base/abcc/abcStructSyn.c) | 按结构选择优化流程。`-p` 仅显示计划，`-f` 使用快速 XOR 和 Cube 搜索，`-R 0` 关闭内部随机搜索。 |
+| [bestsyn](src/base/abcc/abcBestSyn.c) | 从同一输入分别运行 XOR、Cube、MUX、dc2 和随机搜索，并与输入一起择优。 |
+| [randomsyn](src/base/abcc/abcRandomSyn.c) | 从当前 AIG 开始迭代随机搜索。`-S` 设置种子偏移，`-N` 限制连续无改善的迭代次数。 |
+| [&xorwin](src/aig/gia/giaXorWin.c) | 对局部 XOR 窗口进行线性重综合。快速模式可用 `strash; &get -n; &xorwin -f; &put`。 |
+| [cubesyn](src/aig/gia/giaCubeSyn.cpp) | 利用地址位、立方项和共享余因子重构多输出逻辑。 |
+| [muxsyn](src/aig/gia/giaMuxSyn.cpp) | 识别并重构选择器、译码以及字级路由。 |
+| [mshannon](src/base/abcc/abcMshannon.c) | 对多输出网络进行共享 Shannon 分解。 |
+
+## 回归测试
+
+测试脚本自行生成电路。默认使用仓库根目录的 `abc`，也可以通过环境变量 `ABC` 指定其他可执行文件。
+
+```sh
+python3 test/cubesyn_xorwin.py
+python3 test/sop_word.py
+python3 test/bestsyn.py
+python3 test/structsyn.py
+```
+
+在缺少 `libreadline.so.8` 的服务器上，可在全新的源码目录中使用 `make -j6 ABC_USE_NO_READLINE=1` 编译。交互模式下如需使用 ABC 的命令别名，请保留 [abc.rc](abc.rc)。
+
+---
+
+## Berkeley ABC 上游说明
+
 [![.github/workflows/build-posix.yml](https://github.com/berkeley-abc/abc/actions/workflows/build-posix.yml/badge.svg)](https://github.com/berkeley-abc/abc/actions/workflows/build-posix.yml)
 [![.github/workflows/build-windows.yml](https://github.com/berkeley-abc/abc/actions/workflows/build-windows.yml/badge.svg)](https://github.com/berkeley-abc/abc/actions/workflows/build-windows.yml)
 [![.github/workflows/build-posix-cmake.yml](https://github.com/berkeley-abc/abc/actions/workflows/build-posix-cmake.yml/badge.svg)](https://github.com/berkeley-abc/abc/actions/workflows/build-posix-cmake.yml)

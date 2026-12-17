@@ -67,3 +67,6 @@ tags
 /cmake
 /cscope
 abc.history
+
+/abc-static
+__pycache__/
